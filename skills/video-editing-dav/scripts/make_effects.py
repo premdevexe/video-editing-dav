@@ -274,7 +274,7 @@ def make(job):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("plan"); ap.add_argument("looks"); ap.add_argument("--sheet"); a = ap.parse_args()
-    P = json.load(open(a.plan)); E = json.load(open(a.looks)).get("effects", []); by = {s["n"]: s for s in P["shots"]}; (Path(a.plan).parent / "layers").mkdir(exist_ok=True); jobs = []; done = set()
+    P = json.load(open(a.plan)); E = json.load(open(a.looks, encoding="utf-8")).get("effects", []); by = {s["n"]: s for s in P["shots"]}; (Path(a.plan).parent / "layers").mkdir(exist_ok=True); jobs = []; done = set()
     for j, e in enumerate(E, 1):
         k, n = e.get("kind"), e.get("shot"); say = lambda t: sys.exit(f"effect {j}: {t}")
         if k not in CUT + PIC: say(f"unknown kind {k!r}; use {', '.join(CUT + PIC)}")

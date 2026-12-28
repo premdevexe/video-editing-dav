@@ -1,29 +1,52 @@
 ---
 name: video-editing-dav
-description: Edits videos in DaVinci Resolve on the user's own laptop with computer use, cutting to an audited music track in a beat-synced cinematic style. Makes exact speed ramps with real motion blur, 3D titles, neon words behind the subject, neon and glow backgrounds, light outlines, fire, smoke and sparks, whips, zooms and there-and-back camera swings, masking and cutouts, cut on action, subject lock, line-ups, lyric text and SFX, from video clips or still photos. Use whenever the user wants a reel, car, product, property or cinematic video edited, says "edit this video", "speed ramp", "3D text", "neon", "motion blur", "masking", "beat sync", "VFX", "edit it like this video", "edit in DaVinci Resolve", or gives clips or photos plus a song or a reference reel, even if they do not name this skill.
+description: Edits videos in DaVinci Resolve or Adobe Premiere Pro on the user's own laptop with computer use. Asks first which of the two to use, then edits in that app, cutting to an audited music track in a beat-synced cinematic style. Makes exact speed ramps with real motion blur, 3D titles, neon words behind the subject, neon and glow backgrounds, light outlines, fire, smoke and sparks, whips, zooms and there-and-back camera swings, masking and cutouts, cut on action, subject lock, line-ups, lyric text and SFX, from video clips or still photos. Use whenever the user wants a reel, car, product, property or cinematic video edited, says "edit this video", "speed ramp", "3D text", "neon", "motion blur", "masking", "beat sync", "VFX", "edit it like this video", "edit in DaVinci Resolve", "edit in Premiere Pro", or gives clips or photos plus a song or a reference reel, even if they do not name this skill.
 ---
 
-# Video editing in DaVinci Resolve
+# Video editing in DaVinci Resolve or Premiere Pro
 
 The user supplies clips or photos and a song (or a reference reel). You audit the audio, plan every cut from it, have the scripts make the
-moving parts to the exact frame, then assemble, grade and export in DaVinci Resolve on their laptop with computer use. Reply in the language they
+moving parts to the exact frame, then assemble, grade and export in the app they chose, on their laptop with computer use. Reply in the language they
 write in.
 
-**audio audit > plan > looks > build > Resolve > measured check.** The music decides where cuts go, so a cut placed before the audit is a guess.
-Clicking can't place a speed graph, a neon word or a cutout to the frame, so the scripts do that and clicks are kept for what only Resolve can do.
+**ask the app > audio audit > plan > looks > build > edit in that app > measured check.** The music decides where cuts go, so a cut placed before the audit is a guess.
+Clicking can't place a speed graph, a neon word or a cutout to the frame, so the scripts do that and clicks are kept for what only the app can do.
 
 ## Hard requirements
 
-- **DaVinci Resolve does the edit.** The scripts measure, plan, and make the pieces: finished shots, words and light as clips with transparency.
-  Resolve gets them as separate clips on separate tracks and does the assembly, grade, sound and export. Never hand over `preview.mp4` as the edit. If
-  Resolve is missing or can't be reached, stop, say what is missing, and still give the pieces, the timeline file and the cut sheet.
+- **Ask which app before anything else**, and wait for the answer: step 0.
+- **The app they chose does the edit.** The scripts measure, plan, and make the pieces: finished shots, words and light as clips with transparency.
+  The app gets them as separate clips on separate tracks and does the assembly, grade, sound and export. Never hand over `preview.mp4` as the edit. If
+  the app is missing or can't be reached, stop, say what is missing, never switch to the other one without asking, and still give the pieces, the timeline file and the cut sheet.
 - **Computer use drives it.** Read the `computer-use` skill first when it is listed, and follow its access flow. With no
   computer-use tools and no way to enable them, tell the user: open the Claude desktop app on the laptop, turn on
   Computer use in Settings, keep the laptop awake, then retry.
 - **Nothing gets skipped silently.** The user judges the result against the reference. Words, neon, light, moves, blur and sound are part of the
   edit, not extras; `preview.py` lists which of them are there. Leave one out only for a reason you tell the user.
 - **Keep their work safe.** Make a new project (`<name>_dav_v1`); never edit an existing project, delete media or
-  overwrite an export unless they ask. Don't buy Studio, sign in, or post the video.
+  overwrite an export unless they ask. Don't install or buy software, start a
+  trial, sign in, or post the video.
+
+## Step 0: Ask which app
+
+Before collecting, auditing or planning, ask one short question and wait for the answer, with a question card if there is one:
+
+> Which app should I edit this in: **DaVinci Resolve** or **Premiere Pro**?
+
+- If their laptop is connected, look first which of the two is installed and say so in the question. Still ask: installed doesn't mean preferred.
+- Skip the question only if they named the app for this edit. An app from an earlier job, or this skill's name, doesn't count.
+- **Neither installed:** say so, and suggest Resolve, whose free version is enough. They install it themselves.
+- **Another app** (CapCut, Final Cut, After Effects): say this skill edits only in these two, and offer them.
+
+From here on "the app" is the one they chose. It decides three things; the rest is the same for both:
+
+| | DaVinci Resolve | Premiere Pro |
+|---|---|---|
+| Build with | `--app resolve` | `--app premiere` |
+| Timeline file | `timeline.fcpxml` | `timeline.xml`, with the sound in `audio` |
+| Read before the first click | `references/resolve-steps.md` | `references/premiere-steps.md` |
+
+If they change their mind after the build, run `build.py` again with the other `--app`: the finished shots, words and light are used again.
 
 ## Step 1: Collect
 
@@ -34,7 +57,7 @@ user's brand name as title and ending.
 - **Song given:** audit the song.
 - **Only a reference reel given:** audit the reel's audio, and tell the user it has the creator's SFX baked in, so the
   clean song is better. Read its rhythm with `check_sync.py`.
-- **Talking or voice-over video:** speech decides the cuts, not beats. Cut the talking clips on sentence ends in Resolve itself, at 100% speed with their
+- **Talking or voice-over video:** speech decides the cuts, not beats. Cut the talking clips on sentence ends in the app itself, at 100% speed with their
   sound. The finished shots `build.py` makes are silent and ramped, so use them only for b-roll between.
 
 Run the scripts wherever the files are readable: in a shell on the laptop if there is one, else on copies brought into the
@@ -132,10 +155,10 @@ neon words behind the subject, two or three lit shots with the drop among them, 
 
 ```bash
 python3 scripts/make_text.py plan/plan.json looks.json --draft --sheet text.jpg      # seconds: settle the words first
-python3 scripts/build.py plan/plan.json clips.json looks.json --song SONG --sfx sfx --folder "C:\Users\me\Videos\job1"
+python3 scripts/build.py plan/plan.json clips.json looks.json --app resolve --song SONG --sfx sfx --folder "C:\Users\me\Videos\job1"
 ```
 
-`build.py` makes the shots, cutouts, light, elements and words, then `plan/preview.mp4`, `plan/look.jpg` and `plan/timeline.fcpxml`. `--folder` is where
+`build.py` makes the shots, cutouts, light, elements and words, then `plan/preview.mp4`, `plan/look.jpg` and the timeline file. Give `--app` the app they chose. `--folder` is where
 the `plan` folder's contents, the song and the SFX will lie on the laptop. It takes minutes, so run it in the background and don't let the shell's time limit
 cut it off. After a change, run it again: only what changed is made anew.
 
@@ -143,19 +166,19 @@ Look at `look.jpg` and at frames of the preview yourself, go through the checks 
 that it is the plan in motion, before grade and final sound. If they said not to stop, go on.
 
 For transitions the scripts don't make (slide-in cutouts, pulling out through a headlight, natural wipes), read `references/effects.md` and build them in
-Resolve on top. `references/effects-vfx.md` has chrome, new worlds and how to make fire belong.
+the app on top. `references/effects-vfx.md` has chrome, new worlds and how to make fire belong.
 
-## Step 5: Assemble in Resolve
+## Step 5: Assemble in the app
 
-Read `references/resolve-steps.md` before the first click. In short:
+Read `references/resolve-steps.md` or `references/premiere-steps.md` before the first click. In short:
 
-1. Copy `shots`, `layers`, `timeline.fcpxml`, the song and the SFX to the folder on the laptop.
-2. New project, its settings, then File > Import > Timeline. Every clip, word and light lands on its frame.
+1. Copy `shots`, `layers`, the timeline file and the sound to the folder on the laptop: for Resolve the song and the SFX, for Premiere the `audio` folder.
+2. New project, then import the timeline: File > Import > Timeline in Resolve, after the project settings; File > Import in Premiere. Every clip, word and light lands on its frame.
 3. Check it against the sheet and `look.jpg`. If the import is wrong after one retry, place the clips by hand; they already have the right length, so
    appending them in order is the whole cut.
 4. Transitions by hand if any, SFX levels, grade. Save after every step.
 
-Work from what is on screen. Resolve moves menus between versions, so take a screenshot after every action that changes
+Work from what is on screen. Both apps move menus between versions, so take a screenshot after every action that changes
 the timeline and confirm it did what you meant before the next one. Prefer typed timecodes and menu values to dragging: a
 drag is rarely frame-accurate. If the same action fails twice, undo, and use the other route listed in the reference.
 
@@ -194,8 +217,8 @@ Measure it before describing it:
 shows the result. Crop the panel at full resolution, enlarge it 2x and brighten it, at several times because panels scroll.
 Find the time scale from the playhead: its distance from the timeline start divided by the video time at that frame,
 checked at two moments. Then note layer names, bar starts and ends, and key positions, and compare each with the picture at
-that time. Say which facts were read and which were judged by eye. The app may not be Resolve; `resolve-steps.md` section 4
-has the translation.
+that time. Say which facts were read and which were judged by eye. The creator's app may be another one; section 4 of `resolve-steps.md` or
+`premiere-steps.md` has the translation.
 
 If it matches an existing style, use that. If it is new, use what you measured for this edit and offer to add it to the skill
 as its own style file.

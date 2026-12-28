@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Write the whole edit as one timeline file that Resolve imports: every shot, light, words, effects, song and SFX, each on its frame.
+"""Write the whole edit as one timeline file that Resolve or Premiere Pro imports: every shot, light, words, effects, song and SFX, each on its frame.
   python3 make_timeline.py plan/plan.json clips.json --folder "C:\\Users\\me\\Videos\\job1" --song "C:\\Users\\me\\song.mp3" \\
                            [--sfx "C:\\Users\\me\\SFX"] -o plan/timeline.fcpxml
 --folder is where the plan folder (with shots and layers in it) lies ON THE COMPUTER THAT RUNS RESOLVE; --song and --sfx likewise.
 The shots come finished from bake_shots.py and are placed at 100% speed. With --live --media CLIPS_FOLDER the original clips are placed
 instead, with editable speed changes and zooms; without the measured motion blur, moves into the cuts, light and words behind the subject.
-In Resolve: File > Import > Timeline. Always check the first three shots."""
+In Resolve: File > Import > Timeline. Always check the first three shots.
+
+  python3 make_timeline.py plan/plan.json clips.json --app premiere --folder "C:\\Users\\me\\Videos\\job1" --song song.mp3 [--sfx sfx] -o plan/timeline.xml
+Premiere needs another kind of file, see premiere_xml.py. Here --song and --sfx are read on THIS computer and written into plan/audio.
+In Premiere: File > Import."""
 import argparse, json, sys
 from fractions import Fraction as Fr
 from pathlib import Path, PureWindowsPath
@@ -27,12 +31,22 @@ def tc_seconds(tc, fps):
     h, m, s, f = map(int, tc.replace(";", ":").split(":")); n = round(fps); return (h * 3600 * n + m * 60 * n + s * n + f) * frame_dur(fps)
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")      # Tamil words and folder names on Windows
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("plan"); ap.add_argument("clips"); ap.add_argument("-o", "--out", default="timeline.fcpxml")
+    ap.add_argument("plan"); ap.add_argument("clips"); ap.add_argument("-o", "--out")
     ap.add_argument("--folder", default="", help="the plan folder on the Resolve computer"); ap.add_argument("--live", action="store_true"); ap.add_argument("--media", default="", help="--live only: clips folder on the Resolve computer"); ap.add_argument("--song"); ap.add_argument("--sfx", default="")
-    ap.add_argument("--every", type=int, default=2, help="--live only: one speed point every N frames"); a = ap.parse_args()
+    ap.add_argument("--app", choices=["resolve", "premiere"], default="resolve"); ap.add_argument("--every", type=int, default=2, help="--live only: one speed point every N frames"); a = ap.parse_args()
     P = json.load(open(a.plan)); C = {c["file"]: c for c in json.load(open(a.clips))}; fps = round(P["fps"]); W, H = P["size"]
     if abs(P["fps"] - fps) > .001: sys.exit("Plan with a whole frame rate (24, 25, 30, 50, 60).")
+    a.out = a.out or ("timeline.xml" if a.app == "premiere" else "timeline.fcpxml")
+    if a.app == "premiere":
+        if a.live: sys.exit("--live is for Resolve only. For ramps that can be changed in Premiere see references/premiere-steps.md, section 8.")
+        if a.out.lower().endswith(".fcpxml"): sys.exit("Premiere can't open .fcpxml: give -o a name that ends in .xml")
+        if [s["n"] for s in P["shots"] if not s.get("baked")] or any(s.get("draft") for s in P["shots"]): sys.exit("Some shots aren't finished: run bake_shots.py without --draft first.")
+        from premiere_xml import write
+        D = Path(a.plan).resolve().parent; there = a.folder or str(D)
+        if not (PureWindowsPath(there).is_absolute() or there.startswith("/")): sys.exit("--folder must be the full path, such as C:\\Users\\me\\Videos\\job1")
+        write(P, D, there, a.out, a.song, a.sfx); sys.exit()
     fr = lambda n: Fr(int(n), fps); fmt = {}; assets = {}; out = []
     seq = f'<format id="r0" frameDuration="{sec(Fr(1, fps))}" width="{W}" height="{H}"/>'
     def asset(c):

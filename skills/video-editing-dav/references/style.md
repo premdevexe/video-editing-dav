@@ -47,7 +47,7 @@ Use the plain one most of the time. In the reference, special transitions sit on
 7. **Flying objects.** Cut-out badges scatter on the drop. Once or twice.
 8. **Light reveal.** Down to near-black with one subject lit, then full exposure on the beat. `backlight` on the shot before, or `dark`. Once.
 
-1, 6 and 8 come from `looks.json`; 2, 3, 4 and 7 are built in Resolve with `effects.md`.
+1, 6 and 8 come from `looks.json`; 2, 3, 4 and 7 are built in the editing app with `effects.md`.
 
 Two special transitions in a row cancel each other out; put a plain ramp cut between them.
 

@@ -97,7 +97,7 @@ def make(job):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("plan"); ap.add_argument("looks"); ap.add_argument("--sheet"); ap.add_argument("--only"); a = ap.parse_args()
-    T = json.load(open(a.looks)).get("light", []); only = {int(x) for x in a.only.split(",")} if a.only else None; (Path(a.plan).parent / "layers").mkdir(exist_ok=True); new, rows, jobs = [], [], []
+    T = json.load(open(a.looks, encoding="utf-8")).get("light", []); only = {int(x) for x in a.only.split(",")} if a.only else None; (Path(a.plan).parent / "layers").mkdir(exist_ok=True); new, rows, jobs = [], [], []
     if not T: sys.exit('looks.json has no "light" list')
     for j, e in enumerate(T, 1):
         if e.get("kind") not in KINDS: sys.exit(f"light {j}: unknown kind {e.get('kind')!r}; use {', '.join(KINDS)}")

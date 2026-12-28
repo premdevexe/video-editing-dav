@@ -1,5 +1,7 @@
 # DaVinci Resolve by computer use
 
+For when the user chose Resolve; for Premiere Pro read `premiere-steps.md` instead.
+
 Shortcuts are the Windows defaults; on a Mac use Cmd for Ctrl. If one does nothing, click an empty
 part of the timeline to give it focus and retry, then use the menu. If the user remapped keys, use
 menus. The checks matter more than the exact menu wording, which changes between versions.

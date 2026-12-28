@@ -10,8 +10,8 @@ split, lens bulge, shake, flash, light reveal, there-and-back, subject lock, mov
 and every kind of text. They are asked for in `looks.json` (`looks.md`). This file is for what is left: transitions that depend on a particular part of the picture.
 
 "Marker" means the beat marker where the next shot takes over. Frame counts are for 60 fps; halve
-them at 30 fps. Tool names are from the Fusion page and Inspector; find them on screen, since labels
-vary by version.
+them at 30 fps. Tool names are from Resolve's Fusion page and Inspector; find them on screen, since labels
+vary by version. In Premiere Pro, use the same timing with the tools in the table of `premiere-steps.md`, section 4.
 
 ## 1. Choosing
 

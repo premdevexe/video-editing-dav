@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Video Editing DAV: beat-synced cinematic reels in DaVinci Resolve" width="100%">
+  <img src="docs/banner.png" alt="Video Editing DAV: beat-synced cinematic reels in DaVinci Resolve or Premiere Pro" width="100%">
 </p>
 
 # video-editing-dav
 
-**A Claude skill that edits your reel in DaVinci Resolve, on your own computer, cut to the beat.**
+**A Claude skill that edits your reel in DaVinci Resolve or Premiere Pro, on your own computer, cut to the beat.**
 
-Give Claude your clips or photos and a song. It measures the music, plans every cut from it, renders the speed ramps, 3D titles, neon and effects to the exact frame, then assembles, grades and exports the edit in DaVinci Resolve using computer use.
+Give Claude your clips or photos and a song. It measures the music, plans every cut from it, renders the speed ramps, 3D titles, neon and effects to the exact frame, then assembles, grades and exports the edit using computer use.
+
+**It asks first:** DaVinci Resolve or Premiere Pro? Then it edits in the one you choose.
 
 [What it makes](#what-it-makes) · [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) · [Use it](#use-it) · [Run the scripts yourself](#run-the-scripts-yourself) · [Limits](#limits)
 
@@ -43,26 +45,29 @@ Claude picks one from your footage, or you can name it.
 
 ```mermaid
 flowchart LR
-    A["Clips or photos<br/>+ song"] --> B["Audit<br/>the audio"]
+    Q{"Resolve or<br/>Premiere?"} --> A["Clips or photos<br/>+ song"]
+    A --> B["Audit<br/>the audio"]
     B --> C["Plan cuts<br/>on the beat"]
     C --> D["Choose looks:<br/>words, light, motion"]
     D --> E["Build shots<br/>and layers"]
-    E --> F["Assemble and grade<br/>in Resolve"]
+    E --> F["Assemble and grade<br/>in your app"]
     F --> G["Export"]
     G --> H{"Sync check"}
     H -- "real misses" --> F
     H -- "passes" --> I["Finished reel"]
 ```
 
-The scripts make everything that must be exact to the frame. Resolve gets those pieces as separate clips on separate tracks, so you can still change the edit afterwards.
+The scripts make everything that must be exact to the frame. Your editing app gets those pieces as separate clips on separate tracks, so you can still change the edit afterwards.
 
 After export, the video is measured against the plan. A good result has a typical miss of 35 ms or less, no unplanned black frames, true peak at or below -1 dB, and no word or light missing.
 
-**Your work stays safe.** Claude makes a new Resolve project, and does not edit your existing projects, delete media or overwrite an export unless you ask.
+**Your work stays safe.** Claude makes a new project, and does not edit your existing projects, delete media or overwrite an export unless you ask.
 
 ## Requirements
 
-- **DaVinci Resolve** on Windows or Mac. The free version is enough.
+- **One editing app** on Windows or Mac:
+  - **DaVinci Resolve.** The free version is enough.
+  - **Adobe Premiere Pro.** Needs your own Adobe subscription.
 - **Claude desktop app** with Computer use turned on in Settings. Keep the computer awake while it works.
 - **Python 3** and **[FFmpeg](https://ffmpeg.org/download.html)**, both available from the command line.
 - **Python packages:**
@@ -101,10 +106,10 @@ Start a new Claude session afterwards so it finds the skill.
 
 ## Use it
 
-Ask in your own words. Give the folder, the song, and the words you want on screen.
+Ask in your own words. Give the folder, the song, and the words you want on screen. Name the app too, or Claude will ask.
 
 ```text
-Edit a 15 second reel from the clips in D:\shoots\car with song.mp3.
+Edit a 15 second reel in Premiere Pro from the clips in D:\shoots\car with song.mp3.
 Title: MIDNIGHT RUN. Neon words behind the car on the drop.
 ```
 
@@ -136,11 +141,18 @@ python3 scripts/make_sfx.py -o sfx
 python3 scripts/plan_edit.py audit.json clips.json --fps 60 --length 15 --start 0 --sfx sfx -o plan
 
 # 4. Build shots, light, words, preview and timeline
-python3 scripts/build.py plan/plan.json clips.json looks.json --song song.mp3 --sfx sfx --folder "C:\Users\me\Videos\job1"
+python3 scripts/build.py plan/plan.json clips.json looks.json --app resolve --song song.mp3 --sfx sfx --folder "C:\Users\me\Videos\job1"
 
-# 5. Check the export from Resolve
+# 5. Check the video you exported
 python3 scripts/check_sync.py export.mp4 --audit audit.json --start 0 --plan plan/plan.json --preview plan/preview.mp4
 ```
+
+For Premiere Pro, use `--app premiere` in step 4. `--folder` is where the contents of the `plan` folder will be when you import the timeline.
+
+| App | Timeline file | Import it with |
+|---|---|---|
+| DaVinci Resolve | `plan/timeline.fcpxml` | File > Import > Timeline |
+| Premiere Pro | `plan/timeline.xml` | File > Import |
 
 Step 4 needs a `looks.json` that you write. A small one:
 
@@ -173,7 +185,7 @@ Every option is in [looks.md](skills/video-editing-dav/references/looks.md).
 | `make_sfx.py` | Generates basic sound effects |
 | `photo_to_clip.py` | Turns a photo into a short clip with a moving camera |
 | `lock_subject.py` | Holds a moving subject on one spot |
-| `make_timeline.py` | Writes the timeline file that Resolve imports |
+| `make_timeline.py`, `premiere_xml.py` | Write the timeline file for Resolve or Premiere Pro |
 | `preview.py` | Joins everything into a quick preview |
 | `check_sync.py` | Measures a video's cuts against the beat |
 | `motion.py` | Speed curves shared by the other scripts |
@@ -186,7 +198,7 @@ Every option is in [looks.md](skills/video-editing-dav/references/looks.md).
 .claude-plugin/plugin.json      Plugin name and description
 skills/video-editing-dav/
 ├── SKILL.md                    Instructions Claude follows
-├── references/                 Styles, looks, effects, shooting and Resolve steps
+├── references/                 Styles, looks, effects, shooting, Resolve and Premiere steps
 ├── scripts/                    Python tools
 └── assets/fonts/               Bundled fonts and their licences
 docs/banner.png                 The picture above
@@ -195,11 +207,11 @@ LICENSE                         MIT License
 
 ## Limits
 
-- **Timeline import is not proven in Resolve yet.** The file has been checked against its format's rules, but not inside Resolve. If the import goes wrong, the finished clips can be placed by hand, in order.
+- **Timeline import is not proven inside either app yet.** Both files have been checked against their format's rules, but not opened in Resolve or Premiere Pro. If the import goes wrong, the finished clips can be placed by hand, in order.
 - **Cutouts vary.** Cars come out clean. Thin parts such as bike spokes come out only partly. Houses and people have not been tried.
 - **Photos have less depth.** The photo tool imitates about 10 degrees of camera movement, so real clips look richer.
 - **Building takes time.** Expect about a minute per second of reel on a 2-core machine the first time.
-- **Menus move.** Resolve changes its menus between versions, so Claude checks the screen as it works.
+- **Menus move.** Both apps change their menus between versions, so Claude checks the screen as it works.
 
 ## Licences
 
@@ -209,4 +221,4 @@ The bundled fonts are not covered by it. They keep their own open licences, SIL 
 
 Use music and footage you have the right to use.
 
-DaVinci Resolve is a trademark of Blackmagic Design. This project is not affiliated with or endorsed by Blackmagic Design.
+DaVinci Resolve is a trademark of Blackmagic Design. Premiere Pro is a trademark of Adobe. This project is not affiliated with or endorsed by either company.

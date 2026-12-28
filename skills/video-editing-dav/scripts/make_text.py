@@ -2,7 +2,7 @@
 """Make the words of a reel as finished overlay clips: real 3D letters, neon, glow, words lying on the ground, behind the car, round a
 headlight. Every clip has transparency and is placed by the timeline file, so nothing has to be built in Fusion.
   python3 make_text.py plan/plan.json looks.json [--sheet text.jpg] [--only 1,3] [--draft]
-looks.json, part "text": a list, one entry per word or line. references/text-neon.md has the looks, copied from the reference reels.
+looks.json, part "text": a list, one entry per word or line. references/looks.md has the looks, copied from the reference reels.
   {"text": "SPK EDIZ", "look": "blue3d", "from": 0.45, "to": "e3", "box": [0.12, 0.40, 0.76, 0.12]}
 text    the words; \\n starts a new line; {word} uses the accent colour. Any script the font has, Tamil included.
 from,to seconds on the edit, or "s4" start of shot 4, "e4" its end, "b8.5" beat 8.5, with +0.1 / -0.1
@@ -304,8 +304,9 @@ def route(job):
     return make(job)
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")      # Tamil words and folder names on Windows
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("plan"); ap.add_argument("looks"); ap.add_argument("--sheet"); ap.add_argument("--only"); ap.add_argument("--draft", action="store_true", help="half size, sheet only: seconds instead of minutes"); a = ap.parse_args()
-    T = json.load(open(a.looks)).get("text", []); only = {int(x) for x in a.only.split(",")} if a.only else None; (Path(a.plan).parent / "layers").mkdir(exist_ok=True); jobs = []; new = []; rows = []
+    T = json.load(open(a.looks, encoding="utf-8")).get("text", []); only = {int(x) for x in a.only.split(",")} if a.only else None; (Path(a.plan).parent / "layers").mkdir(exist_ok=True); jobs = []; new = []; rows = []
     if not T: sys.exit('looks.json has no "text" list')
     for j, e in enumerate(T, 1):
         if e.get("look") != "scene3d" and e.get("look") not in LOOKS: sys.exit(f"text {j}: unknown look {e.get('look')!r}; use scene3d, {', '.join(LOOKS)}")

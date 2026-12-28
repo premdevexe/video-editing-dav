@@ -255,7 +255,7 @@ if __name__ == "__main__":
     if not (a.plan and a.looks): p.error("give a kind, or --plan and --looks")
     from motion import add_layers, moment
     P = json.load(open(a.plan)); D = Path(a.plan).parent; (D / "layers").mkdir(exist_ok=True); new = []
-    for j, e in enumerate(json.load(open(a.looks)).get("elements", []), 1):
+    for j, e in enumerate(json.load(open(a.looks, encoding="utf-8")).get("elements", []), 1):
         if e.get("kind") not in KIND: sys.exit(f"element {j}: unknown kind {e.get('kind')!r}; use {', '.join(KIND)}")
         s = next((x for x in P["shots"] if x["n"] == e.get("shot")), None)
         if not s: sys.exit(f"element {j}: there is no shot {e.get('shot')}")

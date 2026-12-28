@@ -169,7 +169,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plan"); ap.add_argument("clips"); ap.add_argument("--looks"); ap.add_argument("--only", help="shot numbers, e.g. 3,4"); ap.add_argument("--draft", action="store_true", help="half size, for a quick look")
     ap.add_argument("--codec", choices=["h264", "prores"], default="h264", help="prores for 10-bit sources; about 5x larger files"); ap.add_argument("--jobs", type=int, default=os.cpu_count()); a = ap.parse_args()
-    P = json.load(open(a.plan)); C = {c["file"]: c for c in json.load(open(a.clips))}; LK = json.load(open(a.looks)) if a.looks else {}; K = LK.get("shots", {}); S = P["shots"]; want = subject_shots(P, LK); (Path(a.plan).parent / "mattes").mkdir(exist_ok=True); n = len(S); O = Path(a.plan).parent / "shots"; O.mkdir(exist_ok=True)
+    P = json.load(open(a.plan)); C = {c["file"]: c for c in json.load(open(a.clips))}; LK = json.load(open(a.looks, encoding="utf-8")) if a.looks else {}; K = LK.get("shots", {}); S = P["shots"]; want = subject_shots(P, LK); (Path(a.plan).parent / "mattes").mkdir(exist_ok=True); n = len(S); O = Path(a.plan).parent / "shots"; O.mkdir(exist_ok=True)
     held = lambda s: bool(s.get("swing") or s.get("framing") or s.get("graph", "through") not in ("through", "soft", "easy")); kin = []; amt = []
     for i, s in enumerate(S):
         q = K.get(str(s["n"]), {}); dflt = "none" if i == 0 or held(s) or held(S[i - 1]) else ("push" if i % 3 != 2 else "pull"); m = q.get("in", dflt)

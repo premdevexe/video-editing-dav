@@ -28,7 +28,7 @@ words stop and part transitions take over. Lyrics can be added to any other styl
 
 1. Ask the user for the lyrics of the part they are using, as text. Automatic hearing of sung Tamil or fast
    vocals is unreliable, so treat any transcription as a draft for them to correct.
-2. Mark when each word starts: in Resolve, play the song at low speed or scrub with audio on, and press M on
+2. Mark when each word starts: in the editing app, play the song at low speed or scrub with audio on, and press M on
    each syllable using a different marker colour from the cuts. Check by playing back.
 3. Words follow the *voice*, cuts follow the *beat*. If a word falls within 80 ms of a cut, move it onto the
    cut.

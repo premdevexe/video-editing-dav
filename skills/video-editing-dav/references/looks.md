@@ -1,7 +1,7 @@
 # Looks: speed graph, motion blur, 3D words, neon, light
 
 What the user's reference reels do, measured frame by frame, and the settings that reproduce it. Everything here is written in one file,
-`looks.json`, and made by `build.py`. Nothing is masked, tracked or typed in Fusion.
+`looks.json`, and made by `build.py`. Nothing is masked, tracked or typed in the editing app.
 
 **Contents:** 1 What the references have, 2 Speed graph and blur, 3 Moves into the cuts and the shot's own camera, 4 Words, 5 Light and neon, 6 Fire and other elements,
 7 Picture effects and special cuts, 8 A full example, 9 Checks
@@ -230,7 +230,7 @@ A name on black: put a black picture last in `clips.json` as a photo entry, and 
 
 ## 9. Checks
 
-Look at `plan/look.jpg` and play `plan/preview.mp4` before opening Resolve:
+Look at `plan/look.jpg` and play `plan/preview.mp4` before opening the editing app:
 
 - every line of `preview.py`'s yes/NO list is a yes, or a choice you can defend
 - each word can be read in the time it has, is spelled right, and doesn't cover a face or number plate that matters

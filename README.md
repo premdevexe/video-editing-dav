@@ -190,6 +190,7 @@ skills/video-editing-dav/
 ├── scripts/                    Python tools
 └── assets/fonts/               Bundled fonts and their licences
 docs/banner.png                 The picture above
+LICENSE                         MIT License
 ```
 
 ## Limits
@@ -202,7 +203,9 @@ docs/banner.png                 The picture above
 
 ## Licences
 
-The bundled fonts keep their own open licences: SIL Open Font License 1.1 and Apache License 2.0. See [LICENSES.txt](skills/video-editing-dav/assets/fonts/LICENSES.txt). No licence has been chosen for the rest of this repository.
+This project is released under the [MIT License](LICENSE).
+
+The bundled fonts are not covered by it. They keep their own open licences, SIL Open Font License 1.1 and Apache License 2.0: see [LICENSES.txt](skills/video-editing-dav/assets/fonts/LICENSES.txt).
 
 Use music and footage you have the right to use.
 

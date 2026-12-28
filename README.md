@@ -101,7 +101,7 @@ Start a new Claude session afterwards so it finds the skill.
 
 ## Use it
 
-Ask in your own words, in English or Tanglish. Give the folder, the song, and the words you want on screen.
+Ask in your own words. Give the folder, the song, and the words you want on screen.
 
 ```text
 Edit a 15 second reel from the clips in D:\shoots\car with song.mp3.
@@ -109,7 +109,7 @@ Title: MIDNIGHT RUN. Neon words behind the car on the drop.
 ```
 
 ```text
-Indha photos vechu oru cinematic reel edit pannu, beat sync venum.
+Turn these photos into a cinematic reel, synced to the beat.
 ```
 
 ```text

@@ -1,13 +1,13 @@
 ---
 name: video-editing-dav
-description: Edits videos in DaVinci Resolve on the user's own laptop with computer use, cutting to an audited music track in a beat-synced cinematic style. Makes exact speed ramps with real motion blur, 3D titles, neon words behind the subject, neon and glow backgrounds, light outlines, fire, smoke and sparks, whips, zooms and there-and-back camera swings, masking and cutouts, cut on action, subject lock, line-ups, lyric text and SFX, from video clips or still photos. Use whenever the user wants a reel, car, product, property or cinematic video edited, says "video edit pannu", "speed ramp", "3D text", "neon", "motion blur", "masking", "beat sync", "VFX", "indha video maari edit", "DaVinci Resolve la edit", or gives clips or photos plus a song or a reference reel, even if they do not name this skill.
+description: Edits videos in DaVinci Resolve on the user's own laptop with computer use, cutting to an audited music track in a beat-synced cinematic style. Makes exact speed ramps with real motion blur, 3D titles, neon words behind the subject, neon and glow backgrounds, light outlines, fire, smoke and sparks, whips, zooms and there-and-back camera swings, masking and cutouts, cut on action, subject lock, line-ups, lyric text and SFX, from video clips or still photos. Use whenever the user wants a reel, car, product, property or cinematic video edited, says "edit this video", "speed ramp", "3D text", "neon", "motion blur", "masking", "beat sync", "VFX", "edit it like this video", "edit in DaVinci Resolve", or gives clips or photos plus a song or a reference reel, even if they do not name this skill.
 ---
 
 # Video editing in DaVinci Resolve
 
 The user supplies clips or photos and a song (or a reference reel). You audit the audio, plan every cut from it, have the scripts make the
 moving parts to the exact frame, then assemble, grade and export in DaVinci Resolve on their laptop with computer use. Reply in the language they
-write in, including Tanglish.
+write in.
 
 **audio audit > plan > looks > build > Resolve > measured check.** The music decides where cuts go, so a cut placed before the audit is a guess.
 Clicking can't place a speed graph, a neon word or a cutout to the frame, so the scripts do that and clicks are kept for what only Resolve can do.
